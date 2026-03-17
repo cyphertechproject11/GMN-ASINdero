@@ -1,0 +1,381 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user in the system",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "passwordHash": { "type": "string" },
+        "pin": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MANAGER", "MEMBER"] },
+        "status": { "type": "string", "enum": ["ACTIVE", "PENDING", "BANNED"] },
+        "sponsorId": { "type": "string" },
+        "balances": {
+          "type": "object",
+          "properties": {
+            "wallet": { "type": "number" },
+            "activation": { "type": "number" },
+            "points": { "type": "number" },
+            "frozen": { "type": "number" }
+          }
+        },
+        "joinedAt": { "type": "string" },
+        "lastPvCheck": { "type": "string" },
+        "currentMonthPv": { "type": "number" },
+        "rank": { "type": "string" },
+        "totalEarnings": { "type": "number" },
+        "totalPointsEarned": { "type": "number" },
+        "claimedTaskIds": { "type": "array", "items": { "type": "string" } },
+        "wishlist": { "type": "array", "items": { "type": "string" } },
+        "receivedManagerBonusIds": { "type": "array", "items": { "type": "string" } },
+        "lockedBalances": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "Product": {
+      "title": "Product",
+      "description": "A product for sale",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "memberPrice": { "type": "number" },
+        "pv": { "type": "number" },
+        "rewardPoints": { "type": "number" },
+        "stock": { "type": "number" },
+        "image": { "type": "string" },
+        "category": { "type": "string" }
+      }
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A product order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "items": { "type": "array", "items": { "type": "object" } },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string" },
+        "shippingAddress": { "type": "string" },
+        "shippingContact": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "paymentProof": { "type": "string" },
+        "shippingFeeMethod": { "type": "string" },
+        "paymentAccountNumber": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "FinancialRequest": {
+      "title": "FinancialRequest",
+      "description": "A deposit or withdrawal request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "amount": { "type": "number" },
+        "fee": { "type": "number" },
+        "netAmount": { "type": "number" },
+        "type": { "type": "string" },
+        "status": { "type": "string" },
+        "method": { "type": "string" },
+        "accountName": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "referenceNumber": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "TransactionHistory": {
+      "title": "TransactionHistory",
+      "description": "A transaction record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "SocialTask": {
+      "title": "SocialTask",
+      "description": "A social media task",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "platform": { "type": "string" },
+        "description": { "type": "string" },
+        "url": { "type": "string" },
+        "rewardPoints": { "type": "number" }
+      }
+    },
+    "TaskSubmission": {
+      "title": "TaskSubmission",
+      "description": "A submitted social task",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "taskId": { "type": "string" },
+        "platform": { "type": "string" },
+        "description": { "type": "string" },
+        "proofUrl": { "type": "string" },
+        "rewardPoints": { "type": "number" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "Testimony": {
+      "title": "Testimony",
+      "description": "A user testimony",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "content": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "A product review",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "ActivationCode": {
+      "title": "ActivationCode",
+      "description": "An activation code",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "code": { "type": "string" },
+        "amount": { "type": "number" },
+        "status": { "type": "string" },
+        "generatedBy": { "type": "string" },
+        "usedBy": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "usedAt": { "type": "string" }
+      }
+    },
+    "CodeRequest": {
+      "title": "CodeRequest",
+      "description": "A request for activation codes",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "quantity": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "method": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderAccount": { "type": "string" },
+        "referenceNumber": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A chat message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "content": { "type": "string" },
+        "type": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "effectId": { "type": "string" }
+      }
+    },
+    "MarketingTool": {
+      "title": "MarketingTool",
+      "description": "A marketing tool",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "downloadUrl": { "type": "string" },
+        "type": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "A support ticket",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "subject": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "messages": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "NewsItem": {
+      "title": "NewsItem",
+      "description": "A news item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "date": { "type": "string" }
+      }
+    },
+    "InventoryLog": {
+      "title": "InventoryLog",
+      "description": "An inventory log",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "type": { "type": "string" },
+        "quantity": { "type": "number" },
+        "reason": { "type": "string" },
+        "performedBy": { "type": "string" },
+        "date": { "type": "string" }
+      }
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "A notification",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "System settings",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Users collection"
+    },
+    "products": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Products collection"
+    },
+    "orders": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Orders collection"
+    },
+    "deposits": {
+      "schema": { "$ref": "#/entities/FinancialRequest" },
+      "description": "Deposits collection"
+    },
+    "withdrawals": {
+      "schema": { "$ref": "#/entities/FinancialRequest" },
+      "description": "Withdrawals collection"
+    },
+    "pointTransactions": {
+      "schema": { "$ref": "#/entities/TransactionHistory" },
+      "description": "Point transactions collection"
+    },
+    "walletHistory": {
+      "schema": { "$ref": "#/entities/TransactionHistory" },
+      "description": "Wallet history collection"
+    },
+    "pvHistory": {
+      "schema": { "$ref": "#/entities/TransactionHistory" },
+      "description": "PV history collection"
+    },
+    "socialTasks": {
+      "schema": { "$ref": "#/entities/SocialTask" },
+      "description": "Social tasks collection"
+    },
+    "taskSubmissions": {
+      "schema": { "$ref": "#/entities/TaskSubmission" },
+      "description": "Task submissions collection"
+    },
+    "testimonies": {
+      "schema": { "$ref": "#/entities/Testimony" },
+      "description": "Testimonies collection"
+    },
+    "reviews": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Product reviews collection"
+    },
+    "activationCodes": {
+      "schema": { "$ref": "#/entities/ActivationCode" },
+      "description": "Activation codes collection"
+    },
+    "codeRequests": {
+      "schema": { "$ref": "#/entities/CodeRequest" },
+      "description": "Code requests collection"
+    },
+    "chatMessages": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat messages collection"
+    },
+    "marketingTools": {
+      "schema": { "$ref": "#/entities/MarketingTool" },
+      "description": "Marketing tools collection"
+    },
+    "tickets": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support tickets collection"
+    },
+    "news": {
+      "schema": { "$ref": "#/entities/NewsItem" },
+      "description": "News collection"
+    },
+    "inventoryLogs": {
+      "schema": { "$ref": "#/entities/InventoryLog" },
+      "description": "Inventory logs collection"
+    },
+    "notifications": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Notifications collection"
+    },
+    "settings": {
+      "schema": { "$ref": "#/entities/SystemSettings" },
+      "description": "Settings collection"
+    }
+  }
+}

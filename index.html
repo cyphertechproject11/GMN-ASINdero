@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GMN ASINdero Community</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧂</text></svg>">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      /* Global Readability Improvements */
+      * {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body { 
+        font-family: 'Inter', sans-serif; 
+        background-color: #f3f4f6; 
+        scroll-behavior: smooth; 
+        color: #111827; /* Dark Gray 900 for primary text readability */
+      }
+
+      /* Darken common muted text classes to ensure high contrast ratio for readability */
+      .text-gray-400 { color: #6b7280 !important; } /* Becomes Gray 500 */
+      .text-gray-500 { color: #4b5563 !important; } /* Becomes Gray 600 */
+      .text-gray-600 { color: #374151 !important; } /* Becomes Gray 700 */
+      .text-gray-700 { color: #1f2937 !important; } /* Becomes Gray 800 */
+
+      /* Ensure table headers and labels are extra crisp */
+      th, label, dt {
+        color: #000000 !important;
+        font-weight: 600 !important;
+      }
+
+      /* Custom scrollbar for better aesthetics */
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-track { background: #f1f1f1; }
+      ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+      
+      .scroll-top-btn {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 99;
+        transition: all 0.3s ease;
+      }
+
+      /* Global Form Styles for readability and consistent theme */
+      input, textarea, select {
+        background-color: #ffffff !important;
+        color: #000000 !important; /* Pure black text in forms for maximum readability */
+        border-color: #9ca3af !important; /* Slightly darker border for better visibility */
+      }
+      input:focus, textarea:focus, select:focus {
+        border-color: #4f46e5 !important;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2) !important;
+      }
+      input::placeholder, textarea::placeholder {
+        color: #6b7280 !important;
+      }
+      input:disabled, textarea:disabled, select:disabled {
+        background-color: #f3f4f6 !important;
+        color: #4b5563 !important;
+      }
+
+      /* Button readability - ensure font weight is strong */
+      button {
+        font-weight: 600;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
